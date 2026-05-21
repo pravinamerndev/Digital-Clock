@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="card">
+        <span class="title">DIGITAL CLOCK</span>
+        <span class="time">00:00:00</span>
+        <span class="date"></span>
+        <button onclick="changeTime()">Switch 12/24 Hours</button>
+    </div>
+    <script>
+        let is24Hour = true
+        function updateClock() {
+            let now = new Date()
+
+            let Hours = now.getHours()
+            let minutes = now.getMinutes()
+            let seconds = now.getSeconds()
+
+            let ampm = ""
+
+            if (!is24Hour) {
+                ampm = Hours >= 12 ? "PM" : "AM"
+                Hours = Hours % 12 || 12
+            }
+
+            Hours=String(Hours).padStart(2,'0')
+            minutes=String(minutes).padStart(2,'0')
+            seconds=String(seconds).padStart(2,'0')
+
+            let time=`${Hours}:${minutes}:${seconds} ${ampm}`
+            document.querySelector(".time").innerHTML=time
+
+            document.querySelector(".date").innerHTML=now.toDateString()
+
+
+        }
+        function changeTime(){
+            is24Hour=!is24Hour
+            updateClock()
+        }
+        setInterval(updateClock,1000)
+        // updateClock() fari kem call kravi?
+    </script>
+</body>
+
+</html>
